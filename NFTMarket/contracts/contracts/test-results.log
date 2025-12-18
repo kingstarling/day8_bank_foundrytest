@@ -1,0 +1,45 @@
+No files changed, compilation skipped
+
+Ran 8 tests for test/Bank.t.sol:BankTest
+[PASS] testDepositUpdatesBalance() (gas: 76569)
+Logs:
+  === Test Case 1: 检查存款前后余额更新 ===
+  存款前余额: 0
+  存款后余额: 1000000000000000000
+
+[PASS] testNonOwnerCannotWithdraw() (gas: 75703)
+Logs:
+  === Test Case 3.2: 非管理员不能取款 ===
+  ✅ 非管理员取款被正确拒绝
+
+[PASS] testOwnerCanWithdraw() (gas: 85485)
+Logs:
+  === Test Case 3.1: 管理员可以取款 ===
+  提款前合约余额: 5000000000000000000
+  提款前管理员余额: 79228162514264337593543950335
+  提款后合约余额: 0
+  提款后管理员余额: 79228162519264337593543950335
+
+[PASS] testTop3With1User() (gas: 76427)
+Logs:
+  === Test Case 2.1: 1个用户 ===
+
+[PASS] testTop3With2Users() (gas: 130760)
+Logs:
+  === Test Case 2.2: 2个用户 ===
+
+[PASS] testTop3With3Users() (gas: 185608)
+Logs:
+  === Test Case 2.3: 3个用户 ===
+
+[PASS] testTop3With4Users() (gas: 226665)
+Logs:
+  === Test Case 2.4: 4个用户 ===
+
+[PASS] testTop3WithSameUserMultipleDeposits() (gas: 194456)
+Logs:
+  === Test Case 2.5: 同一用户多次存款 ===
+
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 5.97ms (15.36ms CPU time)
+
+Ran 1 test suite in 156.79ms (5.97ms CPU time): 8 tests passed, 0 failed, 0 skipped (8 total tests)

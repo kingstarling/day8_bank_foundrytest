@@ -1,0 +1,119 @@
+No files changed, compilation skipped
+
+Ran 15 tests for test/NFTMarket.t.sol:NFTMarketTest
+[PASS] invariant_marketHasNoTokenBalance() (runs: 256, calls: 128000, reverts: 85208)
+
+╭-----------+-------------------+-------+---------+----------╮
+| Contract  | Selector          | Calls | Reverts | Discards |
++============================================================+
+| MyNFT     | approve           | 10709 | 10709   | 0        |
+|-----------+-------------------+-------+---------+----------|
+| MyNFT     | mint              | 10705 | 10      | 0        |
+|-----------+-------------------+-------+---------+----------|
+| MyNFT     | safeTransferFrom  | 21445 | 21445   | 0        |
+|-----------+-------------------+-------+---------+----------|
+| MyNFT     | setApprovalForAll | 10886 | 17      | 0        |
+|-----------+-------------------+-------+---------+----------|
+| MyNFT     | transferFrom      | 10644 | 10644   | 0        |
+|-----------+-------------------+-------+---------+----------|
+| MyToken   | approve           | 10773 | 15      | 0        |
+|-----------+-------------------+-------+---------+----------|
+| MyToken   | mint              | 10539 | 374     | 0        |
+|-----------+-------------------+-------+---------+----------|
+| MyToken   | transfer          | 10569 | 10410   | 0        |
+|-----------+-------------------+-------+---------+----------|
+| MyToken   | transferFrom      | 10486 | 10340   | 0        |
+|-----------+-------------------+-------+---------+----------|
+| NFTMarket | buyNFT            | 10550 | 10550   | 0        |
+|-----------+-------------------+-------+---------+----------|
+| NFTMarket | listNFT           | 10694 | 10694   | 0        |
+╰-----------+-------------------+-------+---------+----------╯
+
+[PASS] testBuyNFTFailAlreadySold() (gas: 257597)
+Logs:
+  
+=== 测试11: 购买失败 - NFT已被购买 ===
+  ✅ 正确拒绝重复购买
+
+[PASS] testBuyNFTFailBuyOwnNFT() (gas: 225634)
+Logs:
+  
+=== 测试10: 购买失败 - 不能购买自己的NFT ===
+  ✅ 正确拒绝购买自己的NFT
+
+[PASS] testBuyNFTFailInsufficientAllowance() (gas: 211952)
+Logs:
+  
+=== 测试12: 购买失败 - Token授权不足 ===
+  ✅ 正确拒绝Token授权不足的购买
+
+[PASS] testBuyNFTFailInsufficientBalance() (gas: 241580)
+Logs:
+  
+=== 测试13: 购买失败 - Token余额不足 ===
+  ✅ 正确拒绝Token余额不足的购买
+
+[PASS] testBuyNFTFailNotListed() (gas: 21601)
+Logs:
+  
+=== 测试9: 购买失败 - NFT未上架 ===
+  ✅ 正确拒绝购买未上架的NFT
+
+[PASS] testBuyNFTSuccess() (gas: 254908)
+Logs:
+  
+=== 测试8: 购买NFT成功 ===
+  ✅ 购买成功
+  NFT Owner: 0x0000000000000000000000000000000000000002
+  Seller Balance: 100100000000000000000000
+  Buyer Balance: 99900000000000000000000
+
+[PASS] testFuzzListAndBuyNFT(uint256,address) (runs: 256, μ: 282341, ~: 282474)
+[PASS] testListNFTFailAlreadyListed() (gas: 224360)
+Logs:
+  
+=== 测试7: 上架失败 - NFT已经上架 ===
+  ✅ 正确拒绝重复上架（NFT所有者检查）
+
+[PASS] testListNFTFailInvalidNFTContract() (gas: 19954)
+Logs:
+  
+=== 测试5: 上架失败 - 无效的NFT合约地址 ===
+  ✅ 正确拒绝无效的NFT合约地址
+
+[PASS] testListNFTFailInvalidPaymentToken() (gas: 50949)
+Logs:
+  
+=== 测试6: 上架失败 - 无效的支付Token地址 ===
+  ✅ 正确拒绝无效的支付Token地址
+
+[PASS] testListNFTFailNotApproved() (gas: 36751)
+Logs:
+  
+=== 测试3: 上架失败 - 未授权市场合约 ===
+  ✅ 正确拒绝未授权的上架
+
+[PASS] testListNFTFailNotOwner() (gas: 28496)
+Logs:
+  
+=== 测试2: 上架失败 - 不是NFT所有者 ===
+  ✅ 正确拒绝非所有者上架
+
+[PASS] testListNFTFailZeroPrice() (gas: 53054)
+Logs:
+  
+=== 测试4: 上架失败 - 价格为0 ===
+  ✅ 正确拒绝价格为0的上架
+
+[PASS] testListNFTSuccess() (gas: 211694)
+Logs:
+  
+=== 测试1: 上架NFT成功 ===
+  ✅ 上架成功
+  Seller: 0x0000000000000000000000000000000000000001
+  Price: 100000000000000000000
+  NFT Owner: 0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f
+
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 2.47s (2.53s CPU time)
+
+Ran 1 test suite in 2.48s (2.47s CPU time): 15 tests passed, 0 failed, 0 skipped (15 total tests)
